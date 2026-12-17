@@ -1,0 +1,102 @@
+rules_version = '2';
+
+// Booker – Cloud Firestore security rules.
+// Everything not matched below is denied by default.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ---- users/{userId}: the profile document ----
+
+    function isValidReadingPreferences(prefs) {
+      return prefs is map
+        && prefs.keys().hasOnly(['theme', 'fontSize', 'lineSpacing'])
+        && prefs.keys().hasAll(['theme', 'fontSize', 'lineSpacing'])
+        && prefs.theme in ['SYSTEM', 'LIGHT', 'DARK', 'SEPIA']
+        && prefs.fontSize is int
+        && prefs.fontSize >= 10 && prefs.fontSize <= 40
+        && prefs.lineSpacing is number
+        && prefs.lineSpacing >= 1.0 && prefs.lineSpacing <= 3.0;
+    }
+
+    // avatarBase64 is optional: a small JPEG (about 20-40 KB) stored in the profile itself,
+    // so the app needs no Cloud Storage. 150,000 characters is a safe ceiling under the
+    // 1 MiB document limit.
+    function hasValidAvatar(data) {
+      return !('avatarBase64' in data)
+        || (data.avatarBase64 is string && data.avatarBase64.size() <= 150000);
+    }
+
+    function hasValidProfileFields(data) {
+      return data.keys().hasOnly(['userId', 'fullName', 'email', 'profileImageUrl', 'avatarBase64', 'createdAt', 'updatedAt', 'readingPreferences'])
+        && data.keys().hasAll(['userId', 'fullName', 'email', 'profileImageUrl', 'createdAt', 'updatedAt', 'readingPreferences'])
+        && data.fullName is string && data.fullName.size() <= 100
+        && data.email is string && data.email.size() <= 320
+        && data.profileImageUrl is string && data.profileImageUrl.size() <= 2048
+        && hasValidAvatar(data)
+        && isValidReadingPreferences(data.readingPreferences);
+    }
+
+    match /users/{userId} {
+      // Only the owner can read their profile.
+      allow read: if isOwner(userId);
+
+      // The profile can only be created for yourself, with server-set timestamps.
+      allow create: if isOwner(userId)
+        && hasValidProfileFields(request.resource.data)
+        && request.resource.data.userId == userId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // userId and createdAt can never change; updatedAt must be the server time.
+      allow update: if isOwner(userId)
+        && hasValidProfileFields(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+
+      // ---- private per-user data (field validation is added with each feature) ----
+
+      match /library/{bookId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /readingProgress/{bookId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /readingSessions/{sessionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ---- shared catalogue: signed-in users can read, nobody can write from the app ----
+
+    match /books/{bookId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /categories/{categoryId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

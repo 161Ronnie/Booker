@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Booker</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="loading">Loading</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="or_divider">or</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Your personal reading companion</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+    <string name="onboarding_page_indicator">Page %1$d of %2$d</string>
+    <string name="onboarding_discover_title">Find your next book</string>
+    <string name="onboarding_discover_body">Browse the library by category, author or rating, and save the books you love.</string>
+    <string name="onboarding_read_title">Read your way</string>
+    <string name="onboarding_read_body">Open PDF and EPUB books, adjust the text, and choose Light, Dark or Sepia for comfortable reading.</string>
+    <string name="onboarding_habit_title">Build a reading habit</string>
+    <string name="onboarding_habit_body">Set goals, get gentle reminders and watch your progress grow.</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to continue your reading.</string>
+    <string name="forgot_password_action">Forgot password?</string>
+    <string name="login_button">Log in</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="no_account">Don’t have an account?</string>
+    <string name="register_action">Register</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Start building your personal library.</string>
+    <string name="full_name">Full name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="password_hint">At least 8 characters, with a letter and a number</string>
+    <string name="register_button">Create account</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="login_action">Log in</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_title">Reset your password</string>
+    <string name="forgot_subtitle">Enter your email and we’ll send you a link to choose a new password.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="reset_sent_title">Check your email</string>
+    <string name="reset_sent_body">If an account exists for %1$s, a reset link is on its way. Check your spam folder if it doesn’t arrive.</string>
+    <string name="back_to_login">Back to log in</string>
+
+    <!-- Home (temporary placeholder until Phase 4) -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_no_name">Welcome to Booker</string>
+    <string name="home_placeholder_note">Your profile is stored in your private Firestore document and follows you across devices.</string>
+    <string name="logout">Log out</string>
+
+    <!-- Validation errors -->
+    <string name="error_name_empty">Enter your full name.</string>
+    <string name="error_name_too_long">Use 100 characters or fewer.</string>
+    <string name="error_email_empty">Enter your email address.</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_password_empty">Enter your password.</string>
+    <string name="error_password_too_short">Use at least 8 characters.</string>
+    <string name="error_password_needs_letter_digit">Include at least one letter and one number.</string>
+    <string name="error_confirm_mismatch">Passwords don’t match.</string>
+
+    <!-- Authentication errors -->
+    <string name="auth_error_invalid_credentials">Incorrect email or password. Check your details and try again.</string>
+    <string name="auth_error_user_not_found">No account was found for this email.</string>
+    <string name="auth_error_user_disabled">This account has been disabled.</string>
+    <string name="auth_error_email_in_use">An account with this email already exists. Try logging in instead.</string>
+    <string name="auth_error_weak_password">Choose a stronger password: at least 8 characters, with a letter and a number.</string>
+    <string name="auth_error_invalid_email">Enter a valid email address.</string>
+    <string name="auth_error_network">No internet connection. Check your network and try again.</string>
+    <string name="auth_error_too_many_requests">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="auth_error_google_no_account">No Google account was found on this device. Add one in Settings and try again.</string>
+    <string name="auth_error_google_failed">Google sign-in didn’t finish. Try again, or use your email.</string>
+    <string name="auth_error_google_not_configured">Google sign-in isn’t set up yet. Add your SHA-1 key in Firebase and download google-services.json again.</string>
+    <string name="auth_error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Profile (shown on the temporary Home screen until Settings arrives in Phase 7) -->
+    <string name="profile_photo_description">Your profile photo</string>
+    <string name="home_member_since">Member since %1$s</string>
+    <string name="home_change_photo">Change photo</string>
+    <string name="home_edit_name">Edit name</string>
+    <string name="edit_name_title">Edit your name</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="profile_load_failed">Your profile couldn’t be loaded. Check that the Firestore rules are published and that the database exists.</string>
+    <string name="message_photo_updated">Profile photo updated.</string>
+    <string name="message_name_updated">Name updated.</string>
+    <string name="profile_error_network">No internet connection. Check your network and try again.</string>
+    <string name="profile_error_permission">You don’t have permission to do that. Check that your Firestore rules are published.</string>
+    <string name="profile_error_invalid_image">That image couldn’t be used. Choose a different photo.</string>
+    <string name="profile_error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_continue_reading">Continue reading</string>
+    <string name="home_empty_pick_a_book">Open a book from your library and it will show up here, ready to pick up where you stopped.</string>
+    <string name="home_empty_no_books">Your library is empty. Add a PDF or EPUB from your phone to start reading.</string>
+    <string name="home_open_library">Open library</string>
+    <plurals name="home_book_count">
+        <item quantity="one">%d book in your library</item>
+        <item quantity="other">%d books in your library</item>
+    </plurals>
+
+    <!-- Library -->
+    <string name="library_title">My library</string>
+    <string name="library_import">Add books</string>
+    <string name="library_filter_all">All</string>
+    <string name="library_filter_reading">Reading</string>
+    <string name="library_filter_completed">Completed</string>
+    <string name="library_filter_favorites">Favorites</string>
+    <string name="library_filter_empty">No books match this filter.</string>
+    <string name="library_empty_title">Your library is empty</string>
+    <string name="library_empty_body">Add PDF or EPUB files from your phone. Booker keeps a private copy so you can read offline.</string>
+    <string name="library_delete_title">Delete this book?</string>
+    <string name="library_delete_message">“%1$s” will be removed from this device, along with its bookmarks and reading progress.</string>
+    <string name="delete">Delete</string>
+    <string name="library_add_favorite">Add to favorites</string>
+    <string name="library_remove_favorite">Remove from favorites</string>
+    <string name="library_mark_want_to_read">Mark as want to read</string>
+    <string name="library_favorite">Favorite</string>
+    <string name="library_unknown_author">Unknown author</string>
+    <string name="library_status_completed">Completed</string>
+    <string name="library_progress_percent">%1$d%%</string>
+    <plurals name="library_books_added">
+        <item quantity="one">Added %d book.</item>
+        <item quantity="other">Added %d books.</item>
+    </plurals>
+    <string name="more_options">More options</string>
+    <string name="mark_as_completed">Mark as completed</string>
+    <string name="mark_as_reading">Mark as reading</string>
+
+    <!-- Import errors -->
+    <string name="import_error_unsupported">Only PDF and EPUB files can be added.</string>
+    <string name="import_error_unreadable">That file couldn’t be opened. It may be damaged.</string>
+    <string name="import_error_password">Password-protected PDFs aren’t supported.</string>
+    <string name="import_error_space">Not enough storage space on this device.</string>
+    <string name="import_error_signed_out">Sign in to add books.</string>
+    <string name="import_error_unknown">Something went wrong while adding the book.</string>
+
+    <!-- Reader -->
+    <string name="reader_error_not_found">This book couldn’t be found. It may have been deleted.</string>
+    <string name="reader_error_unreadable">This book couldn’t be opened.</string>
+    <string name="reader_page_number">Page %1$d</string>
+    <string name="reader_page_of">%1$d / %2$d</string>
+    <string name="reader_previous_page">Previous page</string>
+    <string name="reader_next_page">Next page</string>
+    <string name="reader_zoom_in">Zoom in</string>
+    <string name="reader_zoom_out">Zoom out</string>
+    <string name="reader_chapter_number">Chapter %1$d</string>
+    <string name="reader_chapter_of">Chapter %1$d of %2$d</string>
+    <string name="reader_previous_chapter">Previous chapter</string>
+    <string name="reader_next_chapter">Next chapter</string>
+    <string name="reader_contents">Contents</string>
+    <string name="reader_settings_title">Reading settings</string>
+    <string name="reader_theme_label">Theme</string>
+    <string name="reader_theme_system">System</string>
+    <string name="reader_theme_light">Light</string>
+    <string name="reader_theme_dark">Dark</string>
+    <string name="reader_theme_sepia">Sepia</string>
+    <string name="reader_font_size">Font size</string>
+    <string name="reader_line_spacing">Line spacing</string>
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="bookmarks_empty">No bookmarks yet. Tap the bookmark icon to save your place.</string>
+    <string name="bookmark_add">Add bookmark</string>
+    <string name="bookmark_remove">Remove bookmark</string>
+    <string name="bookmark_delete">Delete bookmark</string>
+</resources>

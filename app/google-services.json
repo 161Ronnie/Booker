@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "308530100994",
+    "project_id": "booker-b9392",
+    "storage_bucket": "booker-b9392.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:308530100994:android:2ca2dea8064db9672e601b",
+        "android_client_info": {
+          "package_name": "com.booker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "308530100994-j65jlic211cscibbalk0df44vuait4vr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.booker",
+            "certificate_hash": "60d5d83a25c0a2d455bcd51d4567300c42c5a704"
+          }
+        },
+        {
+          "client_id": "308530100994-571236cedrf80irc1328790pcrogbk9r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2X7xubcQZsPZUsLaj1RM9ZYE8JJWK4jQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "308530100994-571236cedrf80irc1328790pcrogbk9r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

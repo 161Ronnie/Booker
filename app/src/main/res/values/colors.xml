@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF2F3A8F</color>
+    <!-- Shown for the instant before Compose draws the first frame. -->
+    <color name="window_background">#FFFAF8F3</color>
+</resources>
